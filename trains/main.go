@@ -51,6 +51,10 @@ func (t *trainsService) ListTrains(ctx context.Context, request *pb.ListTrainsRe
 	}}, nil
 }
 
+func (t *trainsService) ListTrainPassengers(ctx context.Context, request *pb.ListTrainPassengersRequest) (*pb.ListTrainPassengersResponse, error) {
+	return &pb.ListTrainPassengersResponse{}, nil
+}
+
 func main() {
 	log.Printf("Trains service starting on %s", listenAddress)
 	lis, err := net.Listen("tcp", listenAddress)

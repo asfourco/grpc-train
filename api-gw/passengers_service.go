@@ -11,6 +11,7 @@ import (
 )
 
 type passengersService struct {
+	pb.UnimplementedPassengersServiceServer
 	passengersClient passengersSvc.PassengersServiceClient
 }
 
@@ -27,7 +28,13 @@ func (p *passengersService) ListPassengers(ctx context.Context, request *pb.List
 		return nil, status.Error(codes.Internal, err.Error())
 	}
 
-	result := &pb.ListPassengersResponse{Passengers: make([]*pb.Passenger, len(allPassengers.GetPassengers()))}
+	result := &pb.ListPassengersResponse{Passengers: make([]*pb.Passenger, 0, len(allPassengers.GetPassengers()))}
+	for _, passenger := range allPassengers.GetPassengers() {
+		result.Passengers = append(result.Passengers, &pb.Passenger{
+			Id:   passenger.GetId(),
+			Name: passenger.GetName(),
+		})
+	}
 	return result, nil
 }
 

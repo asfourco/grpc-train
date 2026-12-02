@@ -20,17 +20,17 @@ const (
 )
 
 func newPassengersSvcClient() (passengersSvc.PassengersServiceClient, error) {
-	conn, err := grpc.DialContext(context.TODO(), passengersSvcAddress, grpc.WithTransportCredentials(insecure.NewCredentials()))
+	conn, err := grpc.NewClient(passengersSvcAddress, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
-		return nil, fmt.Errorf("trains client: %w", err)
+		return nil, fmt.Errorf("passengers client: %w", err)
 	}
 	return passengersSvc.NewPassengersServiceClient(conn), nil
 }
 
 func newTrainsSvcClient() (trainsSvc.TrainsServiceClient, error) {
-	conn, err := grpc.DialContext(context.TODO(), trainsSvcAddress, grpc.WithTransportCredentials(insecure.NewCredentials()))
+	conn, err := grpc.NewClient(trainsSvcAddress, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
-		return nil, fmt.Errorf("passengers client: %w", err)
+		return nil, fmt.Errorf("trains client: %w", err)
 	}
 	return trainsSvc.NewTrainsServiceClient(conn), nil
 }
