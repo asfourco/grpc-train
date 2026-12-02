@@ -13,6 +13,16 @@ message Train {
   string arrival = 6;
 }
 
+message Passenger {
+  string id = 1;
+  string name = 2;
+}
+
+message TrainPassenger {
+  Train train = 1;
+  repeated Passenger passengers = 2;
+}
+
 message ListTrainsRequest {}
 
 message ListTrainsResponse { repeated Train trains = 1; }
@@ -28,7 +38,16 @@ message CreateTrainRequest {
 
 message CreateTrainResponse { Train train = 1; }
 
+message ListTrainPassengersRequest { string train_id = 1; }
+
+message ListTrainPassengersResponse {
+  Train train = 1;
+  repeated Passenger passengers = 2;
+}
+
 service TrainsService {
   rpc CreateTrain(CreateTrainRequest) returns (CreateTrainResponse);
   rpc ListTrains(ListTrainsRequest) returns (ListTrainsResponse);
+  rpc ListTrainPassengers(ListTrainPassengersRequest)
+      returns (ListTrainPassengersResponse);
 }

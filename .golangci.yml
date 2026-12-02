@@ -1,0 +1,13 @@
+version: "2"
+
+formatters:
+  enable:
+    - gofmt
+
+linters:
+  default: standard
+  enable:
+    - misspell
+  exclusions:
+    paths:
+      - '.*\.pb\.go$'

@@ -11,6 +11,7 @@ import (
 )
 
 type trainsService struct {
+	pb.UnimplementedTrainsServiceServer
 	trainsClient trainsSvc.TrainsServiceClient
 }
 
@@ -23,7 +24,7 @@ func (t *trainsService) CreateTrain(ctx context.Context, request *pb.CreateTrain
 	res, err := t.trainsClient.CreateTrain(ctx, &trainsSvc.CreateTrainRequest{
 		Id:        request.GetId(),
 		From:      request.GetFrom(),
-		To:        request.GetFrom(),
+		To:        request.GetTo(),
 		Capacity:  request.GetCapacity(),
 		Departure: request.GetDeparture(),
 		Arrival:   request.GetArrival(),
@@ -35,7 +36,7 @@ func (t *trainsService) CreateTrain(ctx context.Context, request *pb.CreateTrain
 	return &pb.CreateTrainResponse{Train: &pb.Train{
 		Id:        res.GetTrain().GetId(),
 		From:      res.GetTrain().GetFrom(),
-		To:        res.GetTrain().GetFrom(),
+		To:        res.GetTrain().GetTo(),
 		Capacity:  res.GetTrain().GetCapacity(),
 		Departure: res.GetTrain().GetDeparture(),
 		Arrival:   res.GetTrain().GetArrival(),
@@ -48,6 +49,16 @@ func (t *trainsService) ListTrains(ctx context.Context, request *pb.ListTrainsRe
 		return nil, status.Error(codes.Internal, err.Error())
 	}
 
-	result := &pb.ListTrainsResponse{Trains: make([]*pb.Train, len(allTrains.GetTrains()))}
+	result := &pb.ListTrainsResponse{Trains: make([]*pb.Train, 0, len(allTrains.GetTrains()))}
+	for _, train := range allTrains.GetTrains() {
+		result.Trains = append(result.Trains, &pb.Train{
+			Id:        train.GetId(),
+			From:      train.GetFrom(),
+			To:        train.GetTo(),
+			Capacity:  train.GetCapacity(),
+			Departure: train.GetDeparture(),
+			Arrival:   train.GetArrival(),
+		})
+	}
 	return result, nil
 }
